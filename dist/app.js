@@ -7,7 +7,11 @@ const meals=[
 {id:'dosa',name:'Masala Dosa Combo',restaurant:'South Side Kitchen',price:89,veg:true,tile:3,joined:6,cap:12,pickup:'12:35',cutoff:'12:05',rating:4.3},
 {id:'pasta',name:'Garden Veg Pasta',restaurant:'The Pasta Lab',price:129,veg:true,tile:4,joined:4,cap:10,pickup:'12:50',cutoff:'12:20',rating:4.2},
 {id:'sandwich',name:'Grilled Sandwich & Coffee',restaurant:'Brew & Bite',price:99,veg:true,tile:2,joined:7,cap:12,pickup:'16:20',cutoff:'15:45',rating:4.4},
-{id:'idli',name:'Idli Vada Snack Box',restaurant:'South Side Kitchen',price:69,veg:true,tile:5,joined:5,cap:12,pickup:'16:15',cutoff:'15:40',rating:4.3}
+{id:'idli',name:'Idli Vada Snack Box',restaurant:'South Side Kitchen',price:69,veg:true,tile:5,joined:5,cap:12,pickup:'16:15',cutoff:'15:40',rating:4.3},
+{id:'paneer-rice',name:'Paneer Rice Bowl',restaurant:'Campus Kitchen',price:109,veg:true,tile:0,joined:7,cap:12,pickup:'12:42',cutoff:'12:12',rating:4.2},
+{id:'biryani-combo',name:'Chicken Biryani Bowl',restaurant:'Spice Route',price:129,veg:false,tile:1,joined:9,cap:15,pickup:'12:48',cutoff:'12:18',rating:4.4},
+{id:'pasta-lunch',name:'Veggie Pasta Bowl',restaurant:'Pasta Corner',price:115,veg:true,tile:4,joined:6,cap:12,pickup:'12:55',cutoff:'12:25',rating:4.1},
+{id:'dosa-evening',name:'Evening Dosa Combo',restaurant:'Dosa Stop',price:79,veg:true,tile:3,joined:4,cap:10,pickup:'16:30',cutoff:'16:00',rating:4.3}
 ];
 const baseline=[{name:'Data Science',start:'09:00',end:'10:30'},{name:'Full Stack Development',start:'10:45',end:'12:30'},{name:'System Design',start:'13:15',end:'14:45'},{name:'Project Lab',start:'15:00',end:'16:00'}];
 const initial=()=>({budget:150,classes:baseline.map(x=>({...x})),breakStart:'12:30',orders:[],events:[],pref:'all',sort:'recommended',page:'discover',maxTripFee:35,groupTripFee:135,pickupPoint:'Main Gate'});
