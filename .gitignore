@@ -1,4 +1,9 @@
-.env*
-.vercel/
+# Local configuration and dependencies
 node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.vercel/
+*.log
 .DS_Store
