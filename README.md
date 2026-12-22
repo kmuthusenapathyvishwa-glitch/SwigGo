@@ -25,3 +25,27 @@ Open `dist/index.html` with a local static server or use the deployed private Si
 ## Local preview and hosting
 Run `python -m http.server 8000 --directory dist` from the project root and open http://localhost:8000/.
 Keep vercel.json at the repository root alongside dist/. The project uses static files with no build step or required secrets. No deployment workflow is included.
+
+
+## Full-stack development branch
+
+The existing static demo is deliberately retained. Open `/account.html` on the Node server for the database-backed student dashboard. This account experience is a development foundation, not the production-ready release.
+
+### Local setup
+
+1. Install Node 22+ and PostgreSQL 14+.
+2. Run `npm install` (then generate and commit a lockfile after verification).
+3. Copy `.env.example` to `.env`. Supply a dedicated PostgreSQL connection. For isolated local testing only, set DEV_SKIP_EMAIL_VERIFICATION=true. For real verification/reset, configure private SMTP_URL and MAIL_FROM instead.
+4. Run `node --env-file=.env server/migrate.mjs`.
+5. Run `node --env-file=.env server/index.mjs`. Open http://localhost:3000/account.html. The static prototype remains at /.
+6. Run `npm test && npm run check`. Database-backed integration and browser testing are required before promotion.
+
+### Hosting
+
+Use a Node hosting service (Render, Railway, or equivalent) with a dedicated PostgreSQL database, HTTPS APP_ORIGIN matching the public URL exactly, NODE_ENV=production, and private SMTP credentials. Set the start command to npm start. Apply the migration once using the release environment before starting. Set a health check to /api/health. Restrict database network access and configure encrypted database connections and daily backups with tested restoration. For simple static deployment, keep Vercel's existing dist/ configuration; it does not provide this backend. No real payments or restaurants are connected.
+
+For admin access, an authorised database operator can promote a verified account by exact user ID after identity verification; there is intentionally no default admin/password.
+
+See docs/implementation-report.md for the audit, endpoints, implementation status and remaining work.
+
+Run `npm run test:integration` only against a disposable local DB after starting the development server with DEV_SKIP_EMAIL_VERIFICATION=true. The script creates a unique test account and deletes it at the end.
