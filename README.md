@@ -49,3 +49,6 @@ For admin access, an authorised database operator can promote a verified account
 See docs/implementation-report.md for the audit, endpoints, implementation status and remaining work.
 
 Run `npm run test:integration` only against a disposable local DB after starting the development server with DEV_SKIP_EMAIL_VERIFICATION=true. The script creates a unique test account and deletes it at the end.
+
+### Vercel full-stack deployment
+Set DATABASE_URL to a dedicated PostgreSQL database (or POSTGRES_URL from a Vercel integration). Set APP_ORIGIN to the production HTTPS URL. For the competition sandbox only, set SANDBOX_ALLOW_UNVERIFIED_SIGNUP=true; accounts then require an @example.invalid demo address, with no email verification or recovery. Configure SMTP instead for real verification. Vercel's build runs core tests, checks syntax and applies the migration when the database is configured. Check /api/health before promoting the deployment. The original static demo remains at / and the database dashboard at /account.html.

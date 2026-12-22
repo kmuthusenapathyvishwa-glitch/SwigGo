@@ -1,1 +1,14 @@
-{"framework":null,"buildCommand":null,"outputDirectory":"dist","git":{"deploymentEnabled":false}}
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "installCommand": "npm install --no-audit --no-fund",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "functions": {
+    "api/[...path].js": {
+      "maxDuration": 30
+    }
+  }
+}

@@ -12,7 +12,8 @@
     "migrate": "node server/migrate.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node --check server/index.mjs && node --check dist/account.js && node --check dist/app.js",
-    "test:integration": "node test/integration.mjs"
+    "test:integration": "node test/integration.mjs",
+    "build": "node server/vercel-build.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",

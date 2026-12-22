@@ -1,7 +1,8 @@
 import pg from 'pg';
 import {readFile} from 'node:fs/promises';
-if(!process.env.DATABASE_URL)throw Error('DATABASE_URL required');
-const pool=new pg.Pool({connectionString:process.env.DATABASE_URL});
+const connectionString=process.env.DATABASE_URL||process.env.POSTGRES_URL;
+if(!connectionString)throw Error('DATABASE_URL required');
+const pool=new pg.Pool({connectionString,connectionTimeoutMillis:10000});
 const client=await pool.connect();
 try{await client.query('BEGIN');await client.query("SELECT pg_advisory_xact_lock(172022)");
 await client.query('CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz DEFAULT now())');
